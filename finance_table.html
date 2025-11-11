@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Финансовая таблица с графиками</title>
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<style>
+  body {
+    font-family: "Segoe UI", Roboto, sans-serif;
+    background-color: #fff;
+    color: #333;
+    margin: 40px;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    width: 100%;
+  }
+
+  thead {
+    background-color: #f2f4f7;
+  }
+
+  th, td {
+    padding: 12px 18px;
+    text-align: left;
+  }
+
+  th {
+    color: #555;
+    font-weight: 600;
+  }
+
+  tbody tr {
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border-radius: 6px;
+    transition: all 0.25s ease;
+  }
+
+  tbody tr:not(.chart-row):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: #fefefe;
+    cursor: pointer;
+  }
+
+  tr.selected {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .white-cell { background: #fff; }
+  .gray-cell  { background: #f7f9fb; }
+  .blue-cell  { background: #d9ecff; }
+  .green-cell { background: #d9f8d9; }
+  .red-cell   { background: #ffd9d9; }
+
+  .cell-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  span.delta {
+    font-size: 0.9em;
+    white-space: nowrap;
+  }
+
+  span.positive { color: #1a9e2c; font-weight: bold; }
+  span.negative { color: #d93025; font-weight: bold; }
+
+  .chart-row {
+    box-shadow: none;
+    transform: none !important;
+    cursor: default !important;
+  }
+
+  .chart-row:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    background: none !important;
+  }
+
+  .chart-row td {
+    background-color: #f8fafc;
+    padding: 20px;
+  }
+
+  .chart-container {
+    width: 100%;
+    height: 300px;
+  }
+</style>
+</head>
+<body>
+<h2>Финансовая аналитика — Свод по дням</h2>
+
+<table id="data-table">
+  <thead>
+    <tr>
+      <th>Показатель</th>
+      <th>Текущий день</th>
+      <th>Вчера</th>
+      <th>Этот день недели</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Выручка, руб</td>
+      <td class="blue-cell">500 521</td>
+      <td class="green-cell">
+        <div class="cell-content">
+          <span>480 521</span>
+          <span class="delta positive">(+4%)</span>
+        </div>
+      </td>
+      <td class="red-cell">4 805 121</td>
+    </tr>
+    <tr>
+      <td>Наличные</td>
+      <td class="blue-cell">300 000</td>
+      <td class="gray-cell">
+        <div class="cell-content">
+          <span>300 000</span>
+          <span class="delta">(+0%)</span>
+        </div>
+      </td>
+      <td class="gray-cell">300 000</td>
+    </tr>
+    <tr>
+      <td>Безналичный расчет</td>
+      <td class="blue-cell">100 000</td>
+      <td class="gray-cell">
+        <div class="cell-content">
+          <span>100 000</span>
+          <span class="delta">(+0%)</span>
+        </div>
+      </td>
+      <td class="gray-cell">100 000</td>
+    </tr>
+    <tr>
+      <td>Кредитные карты</td>
+      <td class="blue-cell">100 521</td>
+      <td class="gray-cell">
+        <div class="cell-content">
+          <span>100 521</span>
+          <span class="delta">(+0%)</span>
+        </div>
+      </td>
+      <td class="gray-cell">100 521</td>
+    </tr>
+    <tr>
+      <td>Средний чек, руб</td>
+      <td class="blue-cell">1 300</td>
+      <td class="green-cell">
+        <div class="cell-content">
+          <span>900</span>
+          <span class="delta positive">(+44%)</span>
+        </div>
+      </td>
+      <td class="gray-cell">900</td>
+    </tr>
+    <tr>
+      <td>Средний гость, руб</td>
+      <td class="blue-cell">1 200</td>
+      <td class="green-cell">
+        <div class="cell-content">
+          <span>800</span>
+          <span class="delta positive">(+50%)</span>
+        </div>
+      </td>
+      <td class="gray-cell">800</td>
+    </tr>
+    <tr>
+      <td>Удаления из чека (после оплаты), руб</td>
+      <td class="blue-cell">1 000</td>
+      <td class="red-cell">
+        <div class="cell-content">
+          <span>1 100</span>
+          <span class="delta negative">(–9%)</span>
+        </div>
+      </td>
+      <td class="gray-cell">900</td>
+    </tr>
+    <tr>
+      <td>Удаления из чека (до оплаты), руб</td>
+      <td class="blue-cell">1 300</td>
+      <td class="gray-cell">
+        <div class="cell-content">
+          <span>1 300</span>
+          <span class="delta">(+0%)</span>
+        </div>
+      </td>
+      <td class="gray-cell">900</td>
+    </tr>
+    <tr>
+      <td>Количество чеков</td>
+      <td class="blue-cell">34</td>
+      <td class="red-cell">
+        <div class="cell-content">
+          <span>36</span>
+          <span class="delta negative">(–6%)</span>
+        </div>
+      </td>
+      <td class="gray-cell">34</td>
+    </tr>
+    <tr>
+      <td>Количество гостей</td>
+      <td class="blue-cell">34</td>
+      <td class="red-cell">
+        <div class="cell-content">
+          <span>36</span>
+          <span class="delta negative">(–6%)</span>
+        </div>
+      </td>
+      <td class="gray-cell">32</td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+  const chartData = {
+    "Выручка, руб": [300000, 350000, 480000, 500000, 450000, 470000, 500521],
+    "Наличные": [200000, 220000, 250000, 300000, 280000, 300000, 300000],
+    "Безналичный расчет": [90000, 95000, 100000, 100000, 100000, 100000, 100000],
+    "Кредитные карты": [80000, 85000, 90000, 95000, 98000, 100000, 100521],
+    "Средний чек, руб": [700, 800, 900, 950, 1000, 1200, 1300],
+    "Средний гость, руб": [600, 700, 750, 800, 900, 1100, 1200],
+    "Удаления из чека (после оплаты), руб": [800, 850, 900, 1000, 950, 1100, 1000],
+    "Удаления из чека (до оплаты), руб": [900, 950, 1000, 1100, 1200, 1300, 1300],
+    "Количество чеков": [40, 38, 36, 35, 34, 36, 34],
+    "Количество гостей": [35, 36, 37, 38, 34, 36, 34]
+  };
+
+  const rows = document.querySelectorAll("#data-table tbody tr");
+  let openRow = null;
+
+  rows.forEach(row => {
+    row.addEventListener("click", () => {
+      const indicator = row.cells[0].innerText.trim();
+
+      if (openRow === row) {
+        const oldChartRow = document.querySelector(".chart-row");
+        if (oldChartRow) oldChartRow.remove();
+        row.classList.remove("selected");
+        openRow = null;
+        return;
+      }
+
+      const oldChartRow = document.querySelector(".chart-row");
+      if (oldChartRow) oldChartRow.remove();
+      rows.forEach(r => r.classList.remove("selected"));
+      row.classList.add("selected");
+      openRow = row;
+
+      const data = chartData[indicator];
+      if (!data) return;
+
+      const chartRow = document.createElement("tr");
+      chartRow.classList.add("chart-row");
+      const chartCell = document.createElement("td");
+      chartCell.colSpan = 4;
+      chartCell.innerHTML = `<div class="chart-container" id="chart-${indicator.replace(/\s+/g, '-')}"></div>`;
+      chartRow.appendChild(chartCell);
+      row.insertAdjacentElement("afterend", chartRow);
+
+      Highcharts.chart(`chart-${indicator.replace(/\s+/g, '-')}`, {
+        title: { text: indicator },
+        xAxis: { categories: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'] },
+        yAxis: { title: { text: 'Значение' } },
+        series: [{
+          name: indicator,
+          data: data,
+          type: 'line'
+        }],
+        credits: { enabled: false }
+      });
+    });
+  });
+</script>
+</body>
+</html>
